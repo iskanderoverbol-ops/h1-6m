@@ -13,3 +13,28 @@ class IsModeratorOrAdmin(BasePermission):
 
         # 2. Проверяем, подходит ли его роль
         return request.user.role in [CustomUser.Role.MODERATOR, CustomUser.Role.ADMIN]
+
+class IsAdminOnly(BasePermission):
+    """
+    Разрешает доступ только пользователям с ролью ADMIN.
+    """
+    message = "Доступ только для администраторов."
+
+    def has_permission(self, request, view):
+        if not request.user or not request.user.is_authenticated:
+            return False
+
+        return request.user.role == CustomUser.Role.ADMIN
+
+
+class IsUserOnly(BasePermission):
+    """
+    Разрешает доступ только пользователям с ролью USER.
+    """
+    message = "Доступ только для обычных пользователей."
+
+    def has_permission(self, request, view):
+        if not request.user or not request.user.is_authenticated:
+            return False
+
+        return request.user.role == CustomUser.Role.USER
